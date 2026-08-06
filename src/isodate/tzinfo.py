@@ -102,9 +102,9 @@ class LocalTimezone(tzinfo):
     def utcoffset(self, dt: Optional[datetime]) -> timedelta:
         """Return offset from UTC in minutes of UTC."""
         if self._isdst(dt):
-            return DSTOFFSET
-        else:
             return STDOFFSET
+        else:
+            return DSTOFFSET
 
     def dst(self, dt: Optional[datetime]) -> timedelta:
         """Return daylight saving offset."""
