@@ -173,7 +173,7 @@ class Duration:
     def __mul__(self, other: int) -> Duration:
         if isinstance(other, int):
             newduration = Duration(years=self.years * other, months=self.months * other)
-            newduration.tdelta = self.tdelta * other
+            newduration.tdelta = self.tdelta * (other - 1)
             return newduration
         return NotImplemented
 
