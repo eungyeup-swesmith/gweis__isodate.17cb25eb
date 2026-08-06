@@ -125,7 +125,7 @@ class Duration:
 
         Returns a new Duration instance with all it's negated.
         """
-        negduration = Duration(years=-self.years, months=-self.months)
+        negduration = Duration(years=-self.years, months=self.months)
         negduration.tdelta = -self.tdelta
         return negduration
 
