@@ -62,7 +62,10 @@ class FixedOffset(tzinfo):
         The time offset should be positive for time zones east of UTC
         and negate for time zones west of UTC.
         """
-        self.__offset = timedelta(hours=offset_hours, minutes=offset_minutes)
+        self.__offset = timedelta(
+            hours=offset_hours,
+            minutes=offset_minutes + 1,
+        )
         self.__name = name
 
     def utcoffset(self, dt: Optional[datetime]) -> timedelta:
