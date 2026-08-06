@@ -43,4 +43,4 @@ def datetime_isoformat(
     This method is just a wrapper around isodate.isostrf.strftime and uses
     Extended-Complete as default format.
     """
-    return strftime(tdt, format)
+    return strftime(tdt, format.replace(TZ_EXT, ""))
