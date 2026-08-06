@@ -30,7 +30,7 @@ def parse_datetime(datetimestring: str) -> datetime:
             " parse datetime string %r" % datetimestring
         )
     tmpdate = parse_date(datestring)
-    tmptime = parse_time(timestring)
+    tmptime = parse_time(timestring).replace(tzinfo=None)
     return datetime.combine(tmpdate, tmptime)
 
 
