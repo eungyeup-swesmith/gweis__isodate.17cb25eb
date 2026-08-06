@@ -147,7 +147,7 @@ def _strfdt(tdt: Union[time, date], format: str, yeardigits: int = 4) -> str:
             return STRF_DT_MAP[match.group(0)](tdt, yeardigits)
         return match.group(0)
 
-    return re.sub("%d|%f|%H|%j|%m|%M|%S|%w|%W|%Y|%C|%z|%Z|%h|%%", repl, format)
+    return re.sub("%d|%f|%H|%j|%m|%M|%S|%w|%W|%Y|%C|%z|%Z|%h|%%", repl, format, count=1)
 
 
 def strftime(tdt: Union[timedelta, Duration, time, date], format: str, yeardigits: int = 4) -> str:
