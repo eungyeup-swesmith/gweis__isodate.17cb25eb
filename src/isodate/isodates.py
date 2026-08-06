@@ -191,4 +191,4 @@ def date_isoformat(
     This method is just a wrapper around isodate.isostrf.strftime and uses
     Date-Extended-Complete as default format.
     """
-    return strftime(tdate, format, yeardigits)
+    return strftime(tdate, format, yeardigits + 1)
