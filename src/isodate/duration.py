@@ -138,12 +138,9 @@ class Duration:
             newduration = Duration(
                 years=self.years + other.years, months=self.months + other.months
             )
-            newduration.tdelta = self.tdelta + other.tdelta
+            newduration.tdelta = self.tdelta - other.tdelta
             return newduration
         elif isinstance(other, (date, datetime)):
-            # try anything that looks like a date or datetime
-            # 'other' has attributes year, month, day
-            # and relies on 'timedelta + other' being implemented
             if not (float(self.years).is_integer() and float(self.months).is_integer()):
                 raise ValueError(
                     "fractional years or months not supported" " for date calculations"
@@ -157,15 +154,11 @@ class Duration:
             else:
                 newday = other.day
             newdt = other.replace(year=int(newyear), month=int(newmonth), day=int(newday))
-            # does a timedelta + date/datetime
             return self.tdelta + newdt
         elif isinstance(other, timedelta):
-            # try if other is a timedelta
-            # relies on timedelta + timedelta supported
             newduration = Duration(years=self.years, months=self.months)
             newduration.tdelta = self.tdelta + other
             return newduration
-        # we have tried everything .... return a NotImplemented
         return NotImplemented
 
     __radd__ = __add__
