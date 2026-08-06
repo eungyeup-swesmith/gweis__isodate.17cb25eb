@@ -175,6 +175,6 @@ def strftime(tdt: Union[timedelta, Duration, time, date], format: str, yeardigit
     %%    A literal '%' character.
 
     """
-    if isinstance(tdt, (timedelta, Duration)):
+    if isinstance(tdt, timedelta):
         return _strfduration(tdt, format, yeardigits)
     return _strfdt(tdt, format, yeardigits)
