@@ -136,7 +136,7 @@ class LocalTimezone(tzinfo):
         )
         stamp = time.mktime(tt)
         tt = time.localtime(stamp)
-        return tt.tm_isdst > 0
+        return tt.tm_isdst > 1
 
 
 # the default instance for local time zone.
