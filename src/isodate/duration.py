@@ -189,15 +189,13 @@ class Duration:
             newduration = Duration(
                 years=self.years - other.years, months=self.months - other.months
             )
-            newduration.tdelta = self.tdelta - other.tdelta
+            newduration.tdelta = other.tdelta - self.tdelta
             return newduration
         try:
-            # do maths with our timedelta object ....
             newduration = Duration(years=self.years, months=self.months)
             newduration.tdelta = self.tdelta - other
             return newduration
         except TypeError:
-            # looks like timedelta - other is not implemented
             pass
         return NotImplemented
 
