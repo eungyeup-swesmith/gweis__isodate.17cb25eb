@@ -44,7 +44,7 @@ UTC = Utc()
 
 def _Utc() -> Utc:
     """Helper function for unpickling a Utc object."""
-    return UTC
+    return Utc
 
 
 class FixedOffset(tzinfo):
