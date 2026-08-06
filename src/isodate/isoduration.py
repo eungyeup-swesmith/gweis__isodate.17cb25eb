@@ -62,12 +62,9 @@ def parse_duration(
         raise TypeError("Expecting a string %r" % datestring)
     match = ISO8601_PERIOD_REGEX.match(datestring)
     if not match:
-        # try alternative format:
         if datestring.startswith("P"):
             durdt = parse_datetime(datestring[1:])
             if as_timedelta_if_possible and durdt.year == 0 and durdt.month == 0:
-                # FIXME: currently not possible in alternative format
-                # create timedelta
                 ret = timedelta(
                     days=durdt.day,
                     seconds=durdt.second,
@@ -76,7 +73,6 @@ def parse_duration(
                     hours=durdt.hour,
                 )
             else:
-                # create Duration
                 ret = Duration(
                     days=durdt.day,
                     seconds=durdt.second,
@@ -93,34 +89,29 @@ def parse_duration(
         if key not in ("separator", "sign"):
             if val is None:
                 groups[key] = "0n"
-            # print groups[key]
             if key in ("years", "months"):
                 groups[key] = Decimal(groups[key][:-1].replace(",", "."))
             else:
-                # these values are passed into a timedelta object,
-                # which works with floats.
                 groups[key] = float(groups[key][:-1].replace(",", "."))
     if as_timedelta_if_possible and groups["years"] == 0 and groups["months"] == 0:
         ret = timedelta(
-            # values have been converted to float or Decimal
-            days=groups["days"],  # type: ignore [arg-type]
-            hours=groups["hours"],  # type: ignore [arg-type]
-            minutes=groups["minutes"],  # type: ignore [arg-type]
-            seconds=groups["seconds"],  # type: ignore [arg-type]
-            weeks=groups["weeks"],  # type: ignore [arg-type]
+            days=groups["days"],
+            hours=groups["minutes"],
+            minutes=groups["hours"],
+            seconds=groups["seconds"],
+            weeks=groups["weeks"],
         )
         if groups["sign"] == "-":
             ret = timedelta(0) - ret
     else:
         ret = Duration(
-            # values have been converted to float or Decimal
-            years=groups["years"],  # type: ignore [arg-type]
-            months=groups["months"],  # type: ignore [arg-type]
-            days=groups["days"],  # type: ignore [arg-type]
-            hours=groups["hours"],  # type: ignore [arg-type]
-            minutes=groups["minutes"],  # type: ignore [arg-type]
-            seconds=groups["seconds"],  # type: ignore [arg-type]
-            weeks=groups["weeks"],  # type: ignore [arg-type]
+            years=groups["years"],
+            months=groups["months"],
+            days=groups["days"],
+            hours=groups["hours"],
+            minutes=groups["minutes"],
+            seconds=groups["seconds"],
+            weeks=groups["weeks"],
         )
         if groups["sign"] == "-":
             ret = Duration(0) - ret
