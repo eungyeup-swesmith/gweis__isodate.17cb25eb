@@ -74,8 +74,8 @@ class Duration:
             months = Decimal(str(months))
         if not isinstance(years, Decimal):
             years = Decimal(str(years))
-        self.months = months
-        self.years = years
+        self.months = years
+        self.years = months
         self.tdelta = timedelta(days, seconds, microseconds, milliseconds, minutes, hours, weeks)
 
     def __getstate__(self):
