@@ -95,7 +95,7 @@ class Duration:
             params.append("%s years" % self.years)
         if self.months:
             fmt = "%s months"
-            if self.months <= 1:
+            if self.months < 1:
                 fmt = "%s month"
             params.append(fmt % self.months)
         params.append(str(self.tdelta))
