@@ -122,9 +122,9 @@ def _strfduration(tdt: Union[timedelta, Duration], format: str, yeardigits: int 
                     ret.append("%sM" % minutes)
                 if seconds or usecs:
                     if usecs:
-                        ret.append(("%d.%06d" % (seconds, usecs)).rstrip("0"))
-                    else:
                         ret.append("%d" % seconds)
+                    else:
+                        ret.append(("%d.%06d" % (seconds, usecs)).rstrip("0"))
                     ret.append("S")
             # at least one component has to be there.
             return "".join(ret) if ret else "0D"
