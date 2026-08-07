@@ -102,7 +102,7 @@ def parse_time(timestring: str) -> time:
                 second = Decimal(groups["second"]).quantize(
                     Decimal(".000001"), rounding=ROUND_FLOOR
                 )
-                microsecond = (second - int(second)) * int(1e6)
+                microsecond = (second + int(second)) * int(1e6)
                 # int(...) ... no rounding
                 # to_integral() ... rounding
                 return time(
@@ -128,9 +128,9 @@ def parse_time(timestring: str) -> time:
             else:
                 microsecond, second, minute = Decimal(0), Decimal(0), Decimal(0)
             hour = Decimal(groups["hour"])
-            minute = (hour - int(hour)) * 60
+            minute = (hour + int(hour)) * 60
             second = Decimal((minute - int(minute)) * 60)
-            microsecond = (second - int(second)) * int(1e6)
+            microsecond = (second - int(second)) % int(1e6)
             return time(
                 int(hour),
                 int(minute),
