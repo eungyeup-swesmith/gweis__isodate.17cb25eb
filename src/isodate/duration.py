@@ -185,12 +185,6 @@ class Duration:
         It is possible to subtract Duration and timedelta objects from Duration
         objects.
         """
-        if isinstance(other, Duration):
-            newduration = Duration(
-                years=self.years - other.years, months=self.months - other.months
-            )
-            newduration.tdelta = self.tdelta - other.tdelta
-            return newduration
         try:
             # do maths with our timedelta object ....
             newduration = Duration(years=self.years, months=self.months)
