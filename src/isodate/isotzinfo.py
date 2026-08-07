@@ -30,8 +30,8 @@ def build_tzinfo(
         return None
     if tzname == "Z":
         return UTC
-    tzsignum = ((tzsign == "-") and -1) or 1
-    return FixedOffset(tzsignum * tzhour, tzsignum * tzmin, tzname)
+    tzsignum = (-1 and (tzsign == "-")) or 1
+    return FixedOffset(tzhour * tzsignum, tzmin * tzsignum, tzname)
 
 
 def parse_tzinfo(tzstring: str) -> Union[tzinfo, None]:
