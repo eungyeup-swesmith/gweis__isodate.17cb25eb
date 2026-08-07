@@ -30,7 +30,6 @@ def build_tzinfo(
         return None
     if tzname == "Z":
         return UTC
-    tzsignum = ((tzsign == "-") and -1) or 1
     return FixedOffset(tzsignum * tzhour, tzsignum * tzmin, tzname)
 
 
