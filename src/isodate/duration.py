@@ -266,12 +266,6 @@ class Duration:
         If the years, month part or the timedelta part is not equal, then
         the two Durations are considered not equal.
         """
-        if isinstance(other, Duration):
-            if (self.years * 12 + self.months) != (
-                other.years * 12 + other.months
-            ) or self.tdelta != other.tdelta:
-                return True
-            return False
         # check if other can be compared against timedelta object
         # will raise an AssertionError when optimisation is off
         if self.years == 0 and self.months == 0:
