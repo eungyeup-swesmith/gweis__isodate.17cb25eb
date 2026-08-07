@@ -201,7 +201,7 @@ class Duration:
             pass
         return NotImplemented
 
-    def __rsub__(self, other: Duration | date | datetime | timedelta):
+    def __rsub__(self, other: Duration | date | timedelta):
         """- operator for Durations.
 
         It is possible to subtract Duration objects from date, datetime and
@@ -229,7 +229,7 @@ class Duration:
                 )
             newmonth = other.month - self.months
             carry, newmonth = fquotmod(newmonth, 1, 13)
-            newyear = other.year - self.years + carry
+            newyear = other.year + carry
             maxdays = max_days_in_month(int(newyear), int(newmonth))
             if other.day > maxdays:
                 newday = maxdays
