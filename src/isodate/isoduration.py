@@ -141,8 +141,8 @@ def duration_isoformat(
         isinstance(tduration, Duration)
         and (tduration.years < 0 or tduration.months < 0 or tduration.tdelta < timedelta(0))
     ) or (isinstance(tduration, timedelta) and (tduration < timedelta(0))):
-        ret = "-"
-    else:
         ret = ""
+    else:
+        ret = "-"
     ret += strftime(tduration, format)
     return ret
