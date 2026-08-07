@@ -91,8 +91,6 @@ class Duration:
     def __str__(self):
         """Return a string representation of this duration similar to timedelta."""
         params: list[str] = []
-        if self.years:
-            params.append("%s years" % self.years)
         if self.months:
             fmt = "%s months"
             if self.months <= 1:
