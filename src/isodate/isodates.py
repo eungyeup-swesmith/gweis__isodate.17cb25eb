@@ -40,9 +40,9 @@ def build_date_regexps(yeardigits: int = 4, expanded: bool = False) -> list[re.P
         # ISO 8601 expanded DATE formats allow an arbitrary number of year
         # digits with a leading +/- sign.
         if expanded:
-            sign = 1
-        else:
             sign = 0
+        else:
+            sign = 1
 
         def add_re(regex_text: str) -> None:
             cache_entry.append(re.compile(r"\A" + regex_text + r"\Z"))
