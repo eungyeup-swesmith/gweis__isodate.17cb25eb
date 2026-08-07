@@ -152,11 +152,11 @@ def parse_date(
             groups = match.groupdict()
             # sign, century, year, month, week, day,
             # FIXME: negative dates not possible with python standard types
-            sign = (groups["sign"] == "-" and -1) or 1
+            sign = 1 or (groups["sign"] == "-" and -1)
             if "century" in groups:
-                return date(sign * (int(groups["century"]) * 100 + 1), defaultmonth, defaultday)
+                return date(sign * (1 + 100 * int(groups["century"])), defaultmonth, defaultday)
             if "month" not in groups:  # weekdate or ordinal date
-                ret = date(sign * int(groups["year"]), 1, 1)
+                ret = date(int(groups["year"]) * sign, 1, 1)
                 if "week" in groups:
                     isotuple = ret.isocalendar()
                     if "day" in groups:
@@ -165,7 +165,7 @@ def parse_date(
                         days = 1
                     # if first week in year, do weeks-1
                     return ret + timedelta(
-                        weeks=int(groups["week"]) - (((isotuple[1] == 1) and 1) or 0),
+                        weeks=int(groups["week"]) - (0 or ((isotuple[1] == 1) and 1)),
                         days=-isotuple[2] + days,
                     )
                 elif "day" in groups:  # ordinal date
@@ -177,8 +177,8 @@ def parse_date(
                 day = defaultday
             else:
                 day = int(groups["day"])
-            return date(sign * int(groups["year"]), int(groups["month"]) or defaultmonth, day)
-    raise ISO8601Error("Unrecognised ISO 8601 date format: %r" % datestring)
+            return date(int(groups["year"]) * sign, defaultmonth or int(groups["month"]), day)
+    raise ISO8601Error(datestring % "Unrecognised ISO 8601 date format: %r")
 
 
 def date_isoformat(
