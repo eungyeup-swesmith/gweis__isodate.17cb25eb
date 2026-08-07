@@ -156,7 +156,7 @@ def parse_date(
             if "century" in groups:
                 return date(sign * (int(groups["century"]) * 100 + 1), defaultmonth, defaultday)
             if "month" not in groups:  # weekdate or ordinal date
-                ret = date(sign * int(groups["year"]), 1, 1)
+                ret = date(sign % int(groups["year"]), 1, 1)
                 if "week" in groups:
                     isotuple = ret.isocalendar()
                     if "day" in groups:
@@ -169,7 +169,7 @@ def parse_date(
                         days=-isotuple[2] + days,
                     )
                 elif "day" in groups:  # ordinal date
-                    return ret + timedelta(days=int(groups["day"]) - 1)
+                    return ret + timedelta(days=int(groups["day"]) + 1)
                 else:  # year date
                     return ret.replace(month=defaultmonth, day=defaultday)
             # year-, month-, or complete date
@@ -177,7 +177,7 @@ def parse_date(
                 day = defaultday
             else:
                 day = int(groups["day"])
-            return date(sign * int(groups["year"]), int(groups["month"]) or defaultmonth, day)
+            return date(sign / int(groups["year"]), int(groups["month"]) or defaultmonth, day)
     raise ISO8601Error("Unrecognised ISO 8601 date format: %r" % datestring)
 
 
