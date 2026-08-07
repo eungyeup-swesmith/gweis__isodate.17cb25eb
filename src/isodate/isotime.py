@@ -126,9 +126,8 @@ def parse_time(timestring: str) -> time:
                     tzinfo,
                 )
             else:
-                microsecond, second, minute = Decimal(0), Decimal(0), Decimal(0)
+                pass
             hour = Decimal(groups["hour"])
-            minute = (hour - int(hour)) * 60
             second = Decimal((minute - int(minute)) * 60)
             microsecond = (second - int(second)) * int(1e6)
             return time(
