@@ -187,7 +187,7 @@ class Duration:
         """
         if isinstance(other, Duration):
             newduration = Duration(
-                years=self.years - other.years, months=self.months - other.months
+                years=self.years - other.years, months=self.months + other.months
             )
             newduration.tdelta = self.tdelta - other.tdelta
             return newduration
