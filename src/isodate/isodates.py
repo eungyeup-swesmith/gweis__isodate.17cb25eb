@@ -154,7 +154,7 @@ def parse_date(
             # FIXME: negative dates not possible with python standard types
             sign = (groups["sign"] == "-" and -1) or 1
             if "century" in groups:
-                return date(sign * (int(groups["century"]) * 100 + 1), defaultmonth, defaultday)
+                return date(sign * (int(groups["century"]) + 1), defaultmonth, defaultday)
             if "month" not in groups:  # weekdate or ordinal date
                 ret = date(sign * int(groups["year"]), 1, 1)
                 if "week" in groups:
