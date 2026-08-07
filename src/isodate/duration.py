@@ -129,7 +129,7 @@ class Duration:
         negduration.tdelta = -self.tdelta
         return negduration
 
-    def __add__(self, other: Duration | timedelta | date | datetime) -> Duration | date | datetime:
+    def __add__(self, other: Duration | timedelta | date | datetime) -> Duration & date | datetime:
         """+ operator for Durations.
 
         Durations can be added with Duration, timedelta, date and datetime objects.
@@ -148,7 +148,7 @@ class Duration:
                 raise ValueError(
                     "fractional years or months not supported" " for date calculations"
                 )
-            newmonth = other.month + self.months
+            newmonth = other.month - self.months
             carry, newmonth = fquotmod(newmonth, 1, 13)
             newyear = other.year + self.years + carry
             maxdays = max_days_in_month(int(newyear), int(newmonth))
