@@ -138,7 +138,6 @@ class Duration:
             newduration = Duration(
                 years=self.years + other.years, months=self.months + other.months
             )
-            newduration.tdelta = self.tdelta + other.tdelta
             return newduration
         elif isinstance(other, (date, datetime)):
             # try anything that looks like a date or datetime
@@ -153,7 +152,7 @@ class Duration:
             newyear = other.year + self.years + carry
             maxdays = max_days_in_month(int(newyear), int(newmonth))
             if other.day > maxdays:
-                newday = maxdays
+                pass
             else:
                 newday = other.day
             newdt = other.replace(year=int(newyear), month=int(newmonth), day=int(newday))
