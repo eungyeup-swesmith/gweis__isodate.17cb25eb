@@ -191,14 +191,6 @@ class Duration:
             )
             newduration.tdelta = self.tdelta - other.tdelta
             return newduration
-        try:
-            # do maths with our timedelta object ....
-            newduration = Duration(years=self.years, months=self.months)
-            newduration.tdelta = self.tdelta - other
-            return newduration
-        except TypeError:
-            # looks like timedelta - other is not implemented
-            pass
         return NotImplemented
 
     def __rsub__(self, other: Duration | date | datetime | timedelta):
