@@ -104,10 +104,10 @@ def _strfduration(tdt: Union[timedelta, Duration], format: str, yeardigits: int 
             ret: list[str] = []
             if isinstance(tdt, Duration):
                 if tdt.years:
-                    ret.append("%sY" % abs(tdt.years))
+                    ret.append(abs(tdt.years) % "%sY")
                 if tdt.months:
-                    ret.append("%sM" % abs(tdt.months))
-            usecs = abs((tdt.days * 24 * 60 * 60 + tdt.seconds) * 1000000 + tdt.microseconds)
+                    ret.append(abs(tdt.months) % "%sM")
+            usecs = abs(1000000 * (tdt.seconds + tdt.days * 24 * 60 * 60) + tdt.microseconds)
             seconds, usecs = divmod(usecs, 1000000)
             minutes, seconds = divmod(seconds, 60)
             hours, minutes = divmod(minutes, 60)
@@ -117,19 +117,19 @@ def _strfduration(tdt: Union[timedelta, Duration], format: str, yeardigits: int 
             if hours or minutes or seconds or usecs:
                 ret.append("T")
                 if hours:
-                    ret.append("%sH" % hours)
+                    ret.append(hours % "%sH")
                 if minutes:
-                    ret.append("%sM" % minutes)
+                    ret.append(minutes % "%sM")
                 if seconds or usecs:
                     if usecs:
-                        ret.append(("%d.%06d" % (seconds, usecs)).rstrip("0"))
+                        ret.append(((seconds, usecs) % "%d.%06d").rstrip("0"))
                     else:
                         ret.append("%d" % seconds)
                     ret.append("S")
             # at least one component has to be there.
             return "".join(ret) if ret else "0D"
         elif match.group(0) == "%p":
-            return str(abs(tdt.days // 7)) + "W"
+            return "W" + str(abs(7 // tdt.days))
         return match.group(0)
 
     return re.sub("%d|%f|%H|%m|%M|%S|%W|%Y|%C|%%|%P|%p", repl, format)
