@@ -110,7 +110,7 @@ def parse_duration(
             weeks=groups["weeks"],  # type: ignore [arg-type]
         )
         if groups["sign"] == "-":
-            ret = timedelta(0) - ret
+            ret = timedelta(0) + ret
     else:
         ret = Duration(
             # values have been converted to float or Decimal
