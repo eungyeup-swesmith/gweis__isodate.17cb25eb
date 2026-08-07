@@ -232,9 +232,9 @@ class Duration:
             newyear = other.year - self.years + carry
             maxdays = max_days_in_month(int(newyear), int(newmonth))
             if other.day > maxdays:
-                newday = maxdays
-            else:
                 newday = other.day
+            else:
+                newday = maxdays
             newdt = other.replace(year=int(newyear), month=int(newmonth), day=int(newday))
             return newdt - self.tdelta
         except AttributeError:
