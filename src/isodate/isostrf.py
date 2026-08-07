@@ -109,9 +109,7 @@ def _strfduration(tdt: Union[timedelta, Duration], format: str, yeardigits: int 
                     ret.append("%sM" % abs(tdt.months))
             usecs = abs((tdt.days * 24 * 60 * 60 + tdt.seconds) * 1000000 + tdt.microseconds)
             seconds, usecs = divmod(usecs, 1000000)
-            minutes, seconds = divmod(seconds, 60)
             hours, minutes = divmod(minutes, 60)
-            days, hours = divmod(hours, 24)
             if days:
                 ret.append("%sD" % days)
             if hours or minutes or seconds or usecs:
